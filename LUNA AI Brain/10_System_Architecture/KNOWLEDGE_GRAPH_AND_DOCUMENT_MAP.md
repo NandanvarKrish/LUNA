@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-This document visualizes how **all 19 folders and 95 Markdown documents** (including [MASTER_PLAN.md](../MASTER_PLAN.md), [OWNER_ARCHITECTURE_REVIEW.md](../OWNER_ARCHITECTURE_REVIEW.md), [OWNER_DECISION_PACKET.md](../OWNER_DECISION_PACKET.md), and [FINAL_INITIALIZATION_BLUEPRINT.md](../FINAL_INITIALIZATION_BLUEPRINT.md)) in **LUNA AI Brain** connect into a single, non-siloed knowledge graph—ensuring product vision drives features, features map to subsystems, subsystems trace to local infrastructure and security, and unresolved decisions block premature coding.
+This document visualizes how **all 19 folders and 97 Markdown documents** (including [MASTER_PLAN.md](../MASTER_PLAN.md), [OWNER_ARCHITECTURE_REVIEW.md](../OWNER_ARCHITECTURE_REVIEW.md), [OWNER_DECISION_PACKET.md](../OWNER_DECISION_PACKET.md), and [FINAL_INITIALIZATION_BLUEPRINT.md](../FINAL_INITIALIZATION_BLUEPRINT.md)) in **LUNA AI Brain** connect into a single, non-siloed knowledge graph—ensuring product vision drives features, features map to subsystems, subsystems trace to local infrastructure and security, and unresolved decisions block premature coding.
 
 ---
 
@@ -54,7 +54,9 @@ flowchart LR
 
 ## 4. Related Documentation
 
-- [MASTER_INDEX.md](../MASTER_INDEX.md) — Complete file-by-file directory of all 95 documents.
+- [MASTER_INDEX.md](../MASTER_INDEX.md) — Complete file-by-file directory of all 97 documents.
+- [PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md](../12_Local_Infrastructure/PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md) — Phase 3 pre-implementation validation sprint (`OQ-11` / `OQ-12`).
+- [PHASE3_VOICE_GATE_REVIEW.md](../12_Local_Infrastructure/PHASE3_VOICE_GATE_REVIEW.md) — Phase 3 Voice owner selections (`DEC-026`), license verification, and gate readiness (`OQ-11` / `OQ-12`).
 - [PHASE3_VOICE_BENCHMARK_REPORT.md](../12_Local_Infrastructure/PHASE3_VOICE_BENCHMARK_REPORT.md) — Empirical Apple M5 offline STT & TTS benchmarks (`OQ-11` / `OQ-12`).
 - [PHASE3_VOICE_SPIKE_REPORT.md](../12_Local_Infrastructure/PHASE3_VOICE_SPIKE_REPORT.md) — Phase 3 Voice dependency, SHA-256 cache integrity, license, and compatibility spike (`OQ-11` / `OQ-12`).
 - [FINAL_INITIALIZATION_BLUEPRINT.md](../FINAL_INITIALIZATION_BLUEPRINT.md) — Implementation-ready greenfield blueprint & PEP security.

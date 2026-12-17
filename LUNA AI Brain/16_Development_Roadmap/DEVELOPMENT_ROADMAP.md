@@ -1,7 +1,7 @@
 # DEVELOPMENT ROADMAP (PROPOSED 28-PHASE PLANNING SEQUENCE)
 
 > **Decision Status:** `CONFIRMED` (2026-12-18 via `DEC-019`, `DEC-023`, `DEC-025`)  
-> **Implementation Status (`VERIFIED` 2026-12-18):** **Phase 1 (Foundation)** and **Phase 2 (Local AI Agent & Memory Foundation)** are **`IMPLEMENTED` & `TESTED`** (`cargo test` 5/5, `unittest` 6/6, `npm run build`, `cargo build`, and live Ollama integration test). **Phase 3 (Deferred Local AI and Voice)** through **Phase 6** remain **`NOT IMPLEMENTED`** (gated on `OQ-10`–`OQ-12`, `OQ-15`, `OQ-22`).
+> **Implementation Status (`VERIFIED` 2026-12-18):** **Phase 1 (Foundation)** and **Phase 2 (Local AI Agent & Memory Foundation)** are **`IMPLEMENTED` & `TESTED`** (`cargo test` 5/5, `unittest` 6/6, `npm run build`, `cargo build`, and live Ollama integration test). **Phase 3 (Deferred Local AI and Voice)** remains **conditionally gated (`NOT IMPLEMENTED`)** pending noisy-mic STT, `Silero VAD`, `openWakeWord`, and `CC BY 4.0` / `Boson Higgs Audio 2` legal sign-off (`PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md`); **Phases 4–6** remain **`NOT IMPLEMENTED`** (`OQ-15`, `OQ-22`).
 
 ---
 
@@ -74,4 +74,5 @@ flowchart LR
 - [PHASES_11_TO_20_VISION_OS_MEMORY.md](./PHASES_11_TO_20_VISION_OS_MEMORY.md)
 - [PHASES_21_TO_28_SECURITY_STACK_REVIEW.md](./PHASES_21_TO_28_SECURITY_STACK_REVIEW.md)
 - [OPEN_QUESTIONS.md](../19_Decisions_and_Planning/OPEN_QUESTIONS.md) — Unresolved items mapped to phases.
-- [DECISION_LOG.md](../19_Decisions_and_Planning/DECISION_LOG.md) — `DEC-019` and `DEC-023`.
+- [DECISION_LOG.md](../19_Decisions_and_Planning/DECISION_LOG.md) — `DEC-019`, `DEC-023`, `DEC-025`, and `DEC-026`.
+- [PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md](../12_Local_Infrastructure/PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md) — Phase 3 readiness checklist & voice validation gates.

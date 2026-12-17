@@ -520,6 +520,7 @@ Summarized from [DECISION_LOG.md](./19_Decisions_and_Planning/DECISION_LOG.md) (
 - **`DEC-019` / `DEC-023`:** 28-Phase Planning Gate + 6-Phase Implementation Strategy.
 - **`DEC-020` / `DEC-021`:** **macOS-first** (16 GB baseline + 8 GB degraded); Windows/Linux, Third-Party Plugins, and Gaming Hub refinements deferred (`Phase 6` / `FUTURE`).
 - **`DEC-024` / `OQ-22` (Direction Approved):** Replace `PyMuPDF` with **`pypdfium2` + `pdfplumber`** (pending mandatory **transitive license verification before Phase 3**).
+- **`DEC-026` (Voice Stack Selections & License Gates):** Primary STT = `Parakeet TDT 0.6B v3 INT8` + Fallback = `Faster-Whisper Base` (`MIT`); Primary TTS = Direct `OmniVoice` (reapable subprocess) + Fallback = macOS `AVSpeechSynthesizer`; `VoiceStudio.app` (`AGPLv3`) excluded; weight redistribution **blocked** pending `CC BY 4.0` (`Parakeet`) & `Boson Higgs Audio 2` (`OmniVoice` tokenizer) license verification.
 
 ---
 
@@ -527,7 +528,7 @@ Summarized from [DECISION_LOG.md](./19_Decisions_and_Planning/DECISION_LOG.md) (
 
 Strategies approved for validation, awaiting empirical measurement on Apple M5:
 - **Final Local Model Routing Roles (`OQ-10`):** `qwen3.5:9b`, `qwen3:8b`, `qwen2.5-coder:7b`, `qwen3-vl:4b`, `glm-ocr:latest` — **not yet benchmarked**.
-- **Voice Model Selections (`OQ-11`, `OQ-12`, `DEC-016`):** Direct `OmniVoice` vs VoiceStudio (with Two-Tier TTS / sequential unload fallback) and `Parakeet TDT` vs `Faster-Whisper` — **not yet benchmarked**.
+- **Voice Model Selections (`OQ-11`, `OQ-12`, `DEC-016`, `DEC-026`):** Owner runtime selections recorded (`Parakeet` + `Faster-Whisper Base` STT; Direct `OmniVoice` + `AVSpeechSynthesizer` TTS) with synthetic SNR & 10x stability passed; real noisy-mic STT, `Silero VAD`, `openWakeWord`, and legal distribution sign-off remain **conditionally gated** ([PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md](./12_Local_Infrastructure/PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md)).
 - **Semantic Vector Index & Embedding Model (`OQ-15`):** Ship SQLite FTS5 first; evaluate `sqlite-vec` + compact (< 300 MB) embedding model post-Phase 2.
 
 ---

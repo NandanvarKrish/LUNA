@@ -7,6 +7,20 @@
 
 ## [Unreleased — Planning & Documentation Phase]
 
+### 2026-12-18 — Phase 3 Pre-Implementation Validation Sprint Completed
+
+- **Created:** [PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md](./12_Local_Infrastructure/PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md) with SNR stress tests, 10-iteration stability checks, `Silero VAD` / `openWakeWord` local availability checks, licensing/distribution policy review, and Phase 3 Readiness Gate Checklist.
+- **Measured (Synthetic SNR & 10x Stability):** `Parakeet TDT 0.6B v3 INT8` (`2.60%` clean, `1.30%` +15 dB, `6.49%` +5 dB WER, `rss_delta = -136.28 MB`); `Faster-Whisper Base` (`5.19%` clean, `6.49–7.79%` +15 dB, `9.09–11.69%` +5 dB WER, `< 1 MB` RSS drift).
+- **Verified Blockers:** No local conversational/noisy-mic dataset; `silero_vad` and `openwakeword` packages/weights absent locally; legal/distribution review open for `CC BY 4.0` (`Parakeet`) & `Boson Higgs Audio 2` (`OmniVoice` tokenizer). Phase 3 remains **conditionally gated**; `OQ-11` and `OQ-12` remain `OPEN`.
+
+### 2026-12-18 — Voice Stack Owner Decision & Phase 3 Gate Review (`DEC-026` / `OQ-11` / `OQ-12`)
+
+- **Created:** [PHASE3_VOICE_GATE_REVIEW.md](./12_Local_Infrastructure/PHASE3_VOICE_GATE_REVIEW.md) and recorded **`DEC-026`** in [DECISION_LOG.md](./19_Decisions_and_Planning/DECISION_LOG.md):
+  - **STT:** Primary = `Parakeet TDT 0.6B v3 INT8`; Fallback = `Faster-Whisper Base` (`MIT`).
+  - **TTS:** Primary = Direct `OmniVoice` in an isolated, reapable worker subprocess; Fallback = macOS `AVSpeechSynthesizer`; `VoiceStudio.app` (`AGPLv3`) excluded.
+- **License Verification:** Verified upstream `Parakeet` weights are `CC BY 4.0` (NVIDIA) + `sherpa-onnx` `Apache-2.0` (redistribution blocked until notice/attribution artifact is packaged); verified `OmniVoice/audio_tokenizer/LICENSE` is `Boson Higgs Audio 2 Community License` (Meta Llama 3 derived: UI/docs attribution, notice retention, commercial user thresholds — redistribution blocked pending review).
+- **Phase 3 Readiness:** `OQ-11` and `OQ-12` remain `OPEN`; Phase 3 production implementation held pending redistribution/user-cached policy resolution and `Silero VAD` / `openWakeWord` + noisy-mic STT validation. Zero production code modified.
+
 ### 2026-12-18 — Phase 3 Isolated Voice Benchmark Completed (`OQ-11` / `OQ-12`)
 
 - **Created:** [PHASE3_VOICE_BENCHMARK_REPORT.md](./12_Local_Infrastructure/PHASE3_VOICE_BENCHMARK_REPORT.md) documenting empirical offline Apple M5 benchmarks inside isolated `sidecar/.venv-voice-bench` (Python `3.12.14`).

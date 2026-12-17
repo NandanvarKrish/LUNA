@@ -1,6 +1,6 @@
 # MASTER INDEX — LUNA AI BRAIN
 
-> **Status:** `VERIFIED` Complete Navigation Index (Covers all **95** Markdown documents in `LUNA AI Brain`)  
+> **Status:** `VERIFIED` Complete Navigation Index (Covers all **97** Markdown documents in `LUNA AI Brain`)  
 > **Portability:** All links use relative paths inside `LUNA AI Brain/`.
 
 ---
@@ -153,7 +153,7 @@
 
 ---
 
-## 12. Local Infrastructure (`12_Local_Infrastructure/` — 11 Documents)
+## 12. Local Infrastructure (`12_Local_Infrastructure/` — 13 Documents)
 
 | Document | Purpose | Status |
 |---|---|---|
@@ -168,6 +168,8 @@
 | [HARDWARE_CONSTRAINTS_AND_SCALING.md](./12_Local_Infrastructure/HARDWARE_CONSTRAINTS_AND_SCALING.md) | Apple M5 dev baseline vs 8 GB / 32+ GB graceful scaling | `CONFIRMED` / `UNDECIDED` |
 | [PHASE3_VOICE_SPIKE_REPORT.md](./12_Local_Infrastructure/PHASE3_VOICE_SPIKE_REPORT.md) | Phase 3 Voice dependency, SHA-256 cache integrity, license, and compatibility spike (`OQ-11` / `OQ-12`) | `VERIFIED` (Cache/License) / `OPEN` (`OQ-11`, `OQ-12`) |
 | [PHASE3_VOICE_BENCHMARK_REPORT.md](./12_Local_Infrastructure/PHASE3_VOICE_BENCHMARK_REPORT.md) | Empirical M5 offline STT & TTS benchmarks (`Parakeet`, `Faster-Whisper`, `OmniVoice`, `say`) in isolated venv | `VERIFIED` (Benchmarks) / `OPEN` (`OQ-11`, `OQ-12`) |
+| [PHASE3_VOICE_GATE_REVIEW.md](./12_Local_Infrastructure/PHASE3_VOICE_GATE_REVIEW.md) | Voice stack owner selections (`DEC-026`), upstream license verification, VAD/wake-word/noisy-mic gates, Phase 3 readiness | `CONFIRMED` (`DEC-026`) / `OPEN` (`OQ-11`, `OQ-12`) |
+| [PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md](./12_Local_Infrastructure/PHASE3_PRE_IMPLEMENTATION_VALIDATION_REPORT.md) | Phase 3 pre-implementation validation sprint: SNR stress, 10x stability, VAD/wake-word blockers, distribution & licensing review, readiness checklist | `VERIFIED` (SNR/Stability) / `OPEN` (Gates 2–4, 6) |
 
 ---
 
