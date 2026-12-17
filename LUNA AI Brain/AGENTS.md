@@ -16,10 +16,11 @@ This document defines mandatory rules for any AI agent reading or modifying the 
 Before planning, editing code, installing packages, or proposing architectural changes, every AI agent **MUST** read these five files in order:
 
 1. [AGENTS.md](./AGENTS.md) *(this file)* — Operating rules and invariants.
-2. [MASTER_INDEX.md](./MASTER_INDEX.md) — Complete map of all documentation.
-3. [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) — Current repo state, verified hardware/assets, and non-negotiable constraints.
-4. [DECISION_LOG.md](./19_Decisions_and_Planning/DECISION_LOG.md) — What is `CONFIRMED` vs `PROPOSED` vs `UNDECIDED` vs `LEGACY`.
-5. [OPEN_QUESTIONS.md](./19_Decisions_and_Planning/OPEN_QUESTIONS.md) — Questions that require explicit owner approval before implementation decisions are made.
+2. [MASTER_PLAN.md](./MASTER_PLAN.md) — Consolidated authoritative master plan and current readiness assessment.
+3. [MASTER_INDEX.md](./MASTER_INDEX.md) — Complete map of all documentation.
+4. [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) — Current repo state, verified hardware/assets, and non-negotiable constraints.
+5. [DECISION_LOG.md](./19_Decisions_and_Planning/DECISION_LOG.md) — What is `CONFIRMED` vs `PROPOSED` vs `UNDECIDED` vs `LEGACY`.
+6. [OPEN_QUESTIONS.md](./19_Decisions_and_Planning/OPEN_QUESTIONS.md) — Questions that require explicit owner approval before implementation decisions are made.
 
 For subsystem-specific work, also read the relevant feature specification in `02_Feature_Documentation/`, its architecture file, [SECURITY_ARCHITECTURE.md](./09_Security_and_Privacy/SECURITY_ARCHITECTURE.md), and [RESOURCE_MANAGEMENT.md](./12_Local_Infrastructure/RESOURCE_MANAGEMENT.md).
 

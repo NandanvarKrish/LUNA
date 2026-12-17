@@ -1,16 +1,23 @@
 # MASTER INDEX — LUNA AI BRAIN
 
-> **Status:** `VERIFIED` Complete Navigation Index (Covers all **81** Markdown documents in `LUNA AI Brain`)  
+> **Status:** `VERIFIED` Complete Navigation Index (Covers all **95** Markdown documents in `LUNA AI Brain`)  
 > **Portability:** All links use relative paths inside `LUNA AI Brain/`.
 
 ---
 
-## 0. Root & Core Governance (5 Documents)
+## 0. Root & Core Governance (12 Documents)
 
 | Document | Purpose | Status |
 |---|---|---|
 | [README.md](./README.md) | Main entry point, reading tracks, confirmed guardrails, status legend | `CONFIRMED` / `VERIFIED` |
 | [MASTER_INDEX.md](./MASTER_INDEX.md) | Complete directory linking every Markdown document in LUNA AI Brain | `VERIFIED` |
+| [MASTER_PLAN.md](./MASTER_PLAN.md) | Single authoritative consolidated master plan (36 sections) | `CONFIRMED` / `PROPOSED` |
+| [OWNER_ARCHITECTURE_REVIEW.md](./OWNER_ARCHITECTURE_REVIEW.md) | Phase 28 Gate architecture review, evaluations, & owner approval checklist | `CONFIRMED` (Approvals) / `OPEN` (Gates) |
+| [OWNER_DECISION_PACKET.md](./OWNER_DECISION_PACKET.md) | Concise 5-group executive decision packet for owner sign-off | `CONFIRMED` (2026-12-18) |
+| [FINAL_INITIALIZATION_BLUEPRINT.md](./FINAL_INITIALIZATION_BLUEPRINT.md) | Greenfield structure, PEP security & Phase 1 foundation status | `IMPLEMENTED` (Phase 1) |
+| [INITIALIZATION_SEQUENCE.md](./INITIALIZATION_SEQUENCE.md) | Deterministic startup, DB/IPC bootstrap, & secure shutdown order | `PROPOSED` |
+| [INITIALIZATION_ACCEPTANCE_CRITERIA.md](./INITIALIZATION_ACCEPTANCE_CRITERIA.md) | Unit, integration, OQ-10 security, & macOS manual acceptance tests | `PROPOSED` |
+| [INITIALIZATION_READINESS_CHECKLIST.md](./INITIALIZATION_READINESS_CHECKLIST.md) | Pre-code go/no-go readiness checklist & open gates | `VERIFIED` |
 | [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) | Standalone project brief, repo audit, Apple M5 & model cache facts | `CONFIRMED` / `VERIFIED` |
 | [AGENTS.md](./AGENTS.md) | Mandatory operating rules & reading order for AI coding agents | `CONFIRMED` |
 | [CHANGELOG.md](./CHANGELOG.md) | Documentation and project milestone log | `VERIFIED` |
@@ -146,14 +153,21 @@
 
 ---
 
-## 12. Local Infrastructure (`12_Local_Infrastructure/` — 4 Documents)
+## 12. Local Infrastructure (`12_Local_Infrastructure/` — 11 Documents)
 
 | Document | Purpose | Status |
 |---|---|---|
 | [LOCAL_AI_MODELS.md](./12_Local_Infrastructure/LOCAL_AI_MODELS.md) | Verified Ollama & HF inventory, `:cloud` exclusion, embedding gap | `VERIFIED` / `UNDECIDED` |
 | [MODEL_BENCHMARKING_AND_EVALUATION.md](./12_Local_Infrastructure/MODEL_BENCHMARKING_AND_EVALUATION.md) | Benchmark protocol for local LLMs, VLMs, OCR, STT, and TTS | `CONFIRMED` / `PROPOSED` |
+| [APPLE_M5_BENCHMARK_REPORT.md](./12_Local_Infrastructure/APPLE_M5_BENCHMARK_REPORT.md) | Read-only Apple M5 16 GB benchmark findings & routing recs | `VERIFIED` (Ollama) / `PARTIAL` (Voice) |
+| [APPLE_M5_BENCHMARK_RESULTS.md](./12_Local_Infrastructure/APPLE_M5_BENCHMARK_RESULTS.md) | Concise measured latency, tok/s, memory, and quality table | `VERIFIED` |
+| [APPLE_M5_BENCHMARK_LIMITATIONS.md](./12_Local_Infrastructure/APPLE_M5_BENCHMARK_LIMITATIONS.md) | Unavailable voice tests, measurement caveats, unverified items | `VERIFIED` |
+| [OQ10_TOOL_CALLING_BENCHMARK_REPORT.md](./12_Local_Infrastructure/OQ10_TOOL_CALLING_BENCHMARK_REPORT.md) | 32-case tool-calling evaluation (`qwen3:8b` vs `qwen2.5-coder:7b`) | `VERIFIED` |
+| [OQ10_TOOL_CALLING_BENCHMARK_RESULTS.md](./12_Local_Infrastructure/OQ10_TOOL_CALLING_BENCHMARK_RESULTS.md) | Per-metric table & failure breakdown for all 32 cases | `VERIFIED` |
 | [RESOURCE_MANAGEMENT.md](./12_Local_Infrastructure/RESOURCE_MANAGEMENT.md) | 16 GB unified memory budget, 1–2 model cap, thermals, battery | `CONFIRMED` / `PROPOSED` |
 | [HARDWARE_CONSTRAINTS_AND_SCALING.md](./12_Local_Infrastructure/HARDWARE_CONSTRAINTS_AND_SCALING.md) | Apple M5 dev baseline vs 8 GB / 32+ GB graceful scaling | `CONFIRMED` / `UNDECIDED` |
+| [PHASE3_VOICE_SPIKE_REPORT.md](./12_Local_Infrastructure/PHASE3_VOICE_SPIKE_REPORT.md) | Phase 3 Voice dependency, SHA-256 cache integrity, license, and compatibility spike (`OQ-11` / `OQ-12`) | `VERIFIED` (Cache/License) / `OPEN` (`OQ-11`, `OQ-12`) |
+| [PHASE3_VOICE_BENCHMARK_REPORT.md](./12_Local_Infrastructure/PHASE3_VOICE_BENCHMARK_REPORT.md) | Empirical M5 offline STT & TTS benchmarks (`Parakeet`, `Faster-Whisper`, `OmniVoice`, `say`) in isolated venv | `VERIFIED` (Benchmarks) / `OPEN` (`OQ-11`, `OQ-12`) |
 
 ---
 
@@ -229,5 +243,9 @@
 ## Related Documentation
 
 - [README.md](./README.md) — Entry point & reading tracks.
+- [MASTER_PLAN.md](./MASTER_PLAN.md) — Consolidated authoritative master plan.
+- [OWNER_ARCHITECTURE_REVIEW.md](./OWNER_ARCHITECTURE_REVIEW.md) — Phase 28 Gate review & owner approval checklist.
+- [OWNER_DECISION_PACKET.md](./OWNER_DECISION_PACKET.md) — Concise 5-group owner decision packet.
+- [FINAL_INITIALIZATION_BLUEPRINT.md](./FINAL_INITIALIZATION_BLUEPRINT.md) — Final greenfield initialization blueprint.
 - [AGENTS.md](./AGENTS.md) — Mandatory agent onboarding rules.
 - [KNOWLEDGE_GRAPH_AND_DOCUMENT_MAP.md](./10_System_Architecture/KNOWLEDGE_GRAPH_AND_DOCUMENT_MAP.md) — Visual map of relationships across all 19 folders.

@@ -15,7 +15,7 @@
 ### Phase 12: Operating-System Integration
 - **Modules:** Cross-platform OS adapter contracts for macOS (`AppleScript/JXA`, `AXUIElement`, TCC), Windows (`PowerShell`, `UIA`), and Linux (`D-Bus`, `AT-SPI`, Wayland caveats).
 - **Goals:** Separate platform-specific OS drivers from LUNA Core cleanly.
-- **Required Decisions:** `OQ-02` / `OQ-21` (macOS-first vs multi-OS rollout).
+- **Required Decisions:** Validate macOS-first TCC/signing workflow (`DEC-021`) and defer Windows/Linux adapter rollout milestones (`FUTURE`).
 - **Dependencies:** Phase 02.
 - **Expected Deliverables:** Approved [OS_INTEGRATION_MACOS_WINDOWS_LINUX.md](../06_Computer_Control/OS_INTEGRATION_MACOS_WINDOWS_LINUX.md).
 - **Completion Criteria:** TCC/UIPI/Wayland limits explicitly accounted for without false cross-platform promises.

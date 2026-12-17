@@ -1,7 +1,7 @@
 # DEVELOPMENT ROADMAP (PROPOSED 28-PHASE PLANNING SEQUENCE)
 
-> **Decision Status:** `PROPOSED` (Not Formally Approved — `OQ-20`)  
-> **Important Rule (`CONFIRMED`):** This is a **planning and architecture roadmap**, not an authorization to begin coding. Implementation begins **only** after Phase 28 (Final Architecture Review and Approval) or explicit owner sign-off on blocking decisions in [OPEN_QUESTIONS.md](../19_Decisions_and_Planning/OPEN_QUESTIONS.md).
+> **Decision Status:** `CONFIRMED` (2026-12-18 via `DEC-019`, `DEC-023`, `DEC-025`)  
+> **Implementation Status (`VERIFIED` 2026-12-18):** **Phase 1 (Foundation)** and **Phase 2 (Local AI Agent & Memory Foundation)** are **`IMPLEMENTED` & `TESTED`** (`cargo test` 5/5, `unittest` 6/6, `npm run build`, `cargo build`, and live Ollama integration test). **Phase 3 (Deferred Local AI and Voice)** through **Phase 6** remain **`NOT IMPLEMENTED`** (gated on `OQ-10`–`OQ-12`, `OQ-15`, `OQ-22`).
 
 ---
 
@@ -67,8 +67,11 @@ flowchart LR
 
 ## 4. Related Documentation
 
+- [MASTER_PLAN.md](../MASTER_PLAN.md) — Consolidated Master Plan containing the post-approval **6-Phase Implementation Strategy** (`Foundation` → `Local AI & Voice` → `Core Agent` → `OS Intelligence` → `Productivity & Specialized Engines` → `Full Environment`).
+- [FINAL_INITIALIZATION_BLUEPRINT.md](../FINAL_INITIALIZATION_BLUEPRINT.md) — Phase 1 greenfield repo layout, PEP security, and MVP slice.
+- [INITIALIZATION_READINESS_CHECKLIST.md](../INITIALIZATION_READINESS_CHECKLIST.md) — Pre-code readiness gate checklist.
 - [PHASES_01_TO_10_FOUNDATION_AI_VOICE.md](./PHASES_01_TO_10_FOUNDATION_AI_VOICE.md)
 - [PHASES_11_TO_20_VISION_OS_MEMORY.md](./PHASES_11_TO_20_VISION_OS_MEMORY.md)
 - [PHASES_21_TO_28_SECURITY_STACK_REVIEW.md](./PHASES_21_TO_28_SECURITY_STACK_REVIEW.md)
 - [OPEN_QUESTIONS.md](../19_Decisions_and_Planning/OPEN_QUESTIONS.md) — Unresolved items mapped to phases.
-- [DECISION_LOG.md](../19_Decisions_and_Planning/DECISION_LOG.md) — `DEC-019`.
+- [DECISION_LOG.md](../19_Decisions_and_Planning/DECISION_LOG.md) — `DEC-019` and `DEC-023`.

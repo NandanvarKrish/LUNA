@@ -7,7 +7,7 @@
 ### Phase 01: Product Vision and Identity
 - **Modules:** Vision statement, product identity evaluation (AI Assistant vs AI Operating Layer vs AI-Native Environment), legacy MAXX/v1 boundary separation.
 - **Goals:** Lock core value proposition and select official v1 product identity.
-- **Required Decisions:** `OQ-01` (Official Product Identity), `OQ-04` (Legacy archive disposition).
+- **Required Decisions:** `OQ-01` (v1 MVP staging of AI-Native Computing Environment per `DEC-002`), `OQ-04` (Legacy archive disposition).
 - **Dependencies:** Owner product directives (`DEC-001`–`DEC-009`).
 - **Expected Deliverables:** Finalized [PRODUCT_VISION.md](../01_Product_Foundation/PRODUCT_VISION.md) and [PRODUCT_IDENTITY.md](../01_Product_Foundation/PRODUCT_IDENTITY.md).
 - **Completion Criteria:** Owner signs off on v1 identity option in [DECISION_LOG.md](../19_Decisions_and_Planning/DECISION_LOG.md).
@@ -15,7 +15,7 @@
 ### Phase 02: Target Users and Use Cases
 - **Modules:** User personas, primary daily workflows, target platform priority.
 - **Goals:** Define who v1 serves first and concrete end-to-end acceptance scenarios.
-- **Required Decisions:** `OQ-02` (Primary persona & OS launch order).
+- **Required Decisions:** `OQ-02` (Primary launch persona for macOS-first MVP per `DEC-021`).
 - **Dependencies:** Phase 01.
 - **Expected Deliverables:** Approved [TARGET_USERS_AND_USE_CASES.md](../01_Product_Foundation/TARGET_USERS_AND_USE_CASES.md).
 - **Completion Criteria:** Top 3–5 hero workflows ratified with clear offline/online expectations.

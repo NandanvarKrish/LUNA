@@ -65,7 +65,7 @@
 - **Goals:** Obtain explicit project owner sign-off to transition from Planning to Implementation.
 - **Required Decisions:** Formal owner approval across all critical-path `OQ-*` items (`OQ-20`).
 - **Dependencies:** Phases 01–27 complete.
-- **Expected Deliverables:** Signed-off `DECISION_LOG.md` marking Phase 28 complete; Milestone 1 implementation backlog authorized.
+- **Expected Deliverables:** [OWNER_ARCHITECTURE_REVIEW.md](../OWNER_ARCHITECTURE_REVIEW.md) (Phase 28 Gate review & approval checklist) and signed-off `DECISION_LOG.md`; Milestone 1 implementation backlog authorized.
 - **Completion Criteria:** **Only upon owner approval here does coding of LUNA begin.**
 
 ---

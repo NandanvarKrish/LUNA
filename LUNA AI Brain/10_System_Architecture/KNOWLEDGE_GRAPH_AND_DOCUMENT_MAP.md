@@ -1,12 +1,12 @@
 # KNOWLEDGE GRAPH AND DOCUMENT MAP
 
-> **Status:** `VERIFIED` Documentation Interconnection Map for **LUNA AI Brain**
+> **Status:** `VERIFIED` Documentation Interconnection Map for **LUNA AI Brain** (Phase 1 Foundation `IMPLEMENTED` 2026-12-18)
 
 ---
 
 ## 1. Purpose
 
-This document visualizes how **all 19 folders and 81 Markdown documents** in **LUNA AI Brain** connect into a single, non-siloed knowledge graph—ensuring product vision drives features, features map to subsystems, subsystems trace to local infrastructure and security, and unresolved decisions block premature coding.
+This document visualizes how **all 19 folders and 95 Markdown documents** (including [MASTER_PLAN.md](../MASTER_PLAN.md), [OWNER_ARCHITECTURE_REVIEW.md](../OWNER_ARCHITECTURE_REVIEW.md), [OWNER_DECISION_PACKET.md](../OWNER_DECISION_PACKET.md), and [FINAL_INITIALIZATION_BLUEPRINT.md](../FINAL_INITIALIZATION_BLUEPRINT.md)) in **LUNA AI Brain** connect into a single, non-siloed knowledge graph—ensuring product vision drives features, features map to subsystems, subsystems trace to local infrastructure and security, and unresolved decisions block premature coding.
 
 ---
 
@@ -14,7 +14,7 @@ This document visualizes how **all 19 folders and 81 Markdown documents** in **L
 
 ```mermaid
 flowchart LR
-    ROOT["Root Entry\nREADME / MASTER_INDEX / PROJECT_CONTEXT / AGENTS"] --> FOUND["01 Product Foundation\nVision, Identity, Principles, Legacy"]
+    ROOT["Root Entry\nREADME / MASTER_INDEX / MASTER_PLAN / PROJECT_CONTEXT / AGENTS"] --> FOUND["01 Product Foundation\nVision, Identity, Principles, Legacy"]
     ROOT --> GOV["19 Decisions & Planning\nDECISION_LOG, OPEN_QUESTIONS, Constraints"]
     FOUND --> FEAT["02 Feature Documentation\nCatalog, Prioritization & 15 Full Specs"]
     GOV --> FEAT
@@ -54,6 +54,17 @@ flowchart LR
 
 ## 4. Related Documentation
 
-- [MASTER_INDEX.md](../MASTER_INDEX.md) — Complete file-by-file directory of all 81 documents.
+- [MASTER_INDEX.md](../MASTER_INDEX.md) — Complete file-by-file directory of all 95 documents.
+- [PHASE3_VOICE_BENCHMARK_REPORT.md](../12_Local_Infrastructure/PHASE3_VOICE_BENCHMARK_REPORT.md) — Empirical Apple M5 offline STT & TTS benchmarks (`OQ-11` / `OQ-12`).
+- [PHASE3_VOICE_SPIKE_REPORT.md](../12_Local_Infrastructure/PHASE3_VOICE_SPIKE_REPORT.md) — Phase 3 Voice dependency, SHA-256 cache integrity, license, and compatibility spike (`OQ-11` / `OQ-12`).
+- [FINAL_INITIALIZATION_BLUEPRINT.md](../FINAL_INITIALIZATION_BLUEPRINT.md) — Implementation-ready greenfield blueprint & PEP security.
+- [INITIALIZATION_SEQUENCE.md](../INITIALIZATION_SEQUENCE.md) — Startup, DB/IPC bootstrap, & shutdown order.
+- [INITIALIZATION_ACCEPTANCE_CRITERIA.md](../INITIALIZATION_ACCEPTANCE_CRITERIA.md) — Phase 1 unit, integration, security & macOS tests.
+- [INITIALIZATION_READINESS_CHECKLIST.md](../INITIALIZATION_READINESS_CHECKLIST.md) — Pre-code readiness gate checklist.
+- [APPLE_M5_BENCHMARK_REPORT.md](../12_Local_Infrastructure/APPLE_M5_BENCHMARK_REPORT.md) — Empirical Apple M5 benchmark findings & limitations.
+- [OQ10_TOOL_CALLING_BENCHMARK_REPORT.md](../12_Local_Infrastructure/OQ10_TOOL_CALLING_BENCHMARK_REPORT.md) — 32-case tool-calling accuracy benchmark.
+- [MASTER_PLAN.md](../MASTER_PLAN.md) — Consolidated authoritative master plan.
+- [OWNER_ARCHITECTURE_REVIEW.md](../OWNER_ARCHITECTURE_REVIEW.md) — Phase 28 Gate architecture review & owner checklist.
+- [OWNER_DECISION_PACKET.md](../OWNER_DECISION_PACKET.md) — Concise 5-group owner decision packet.
 - [SYSTEM_ARCHITECTURE.md](./SYSTEM_ARCHITECTURE.md) — Technical architecture diagram of the 16 subsystems.
 - [AGENTS.md](../AGENTS.md) — How AI coding agents navigate and maintain this knowledge graph.

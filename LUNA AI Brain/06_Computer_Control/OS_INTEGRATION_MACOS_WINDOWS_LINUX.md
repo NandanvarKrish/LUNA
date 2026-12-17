@@ -1,12 +1,12 @@
 # OS INTEGRATION: MACOS, WINDOWS, AND LINUX
 
-> **Decision Status:** `PROPOSED` (Cross-Platform Adapter Design) | `UNDECIDED` (Target OS Launch Sequencing, `OQ-02`, `OQ-21`)
+> **Decision Status:** `CONFIRMED` / `ACCEPTED DIRECTION` (macOS-First Target, `DEC-021`) | `PROPOSED` (Cross-Platform Adapter Design) | `FUTURE` (Windows & Linux Rollout)
 
 ---
 
 ## 1. Platform Adapter Abstraction
 
-LUNA isolates OS-specific code behind a uniform `OSControlAdapter` interface so LUNA Core and AI Intelligence remain platform-agnostic. Because the active development hardware is **Apple Silicon macOS (Apple M5, macOS 27.0.1)**, macOS adapters are expected to be prototyped and verified first unless the owner requests simultaneous 3-OS MVP (`OQ-02`).
+LUNA isolates OS-specific code behind a uniform `OSControlAdapter` interface so LUNA Core and AI Intelligence remain platform-agnostic. Per `DEC-021` (`CONFIRMED` / `ACCEPTED DIRECTION`), LUNA targets **macOS first** (matching the **Apple M5, macOS 27.0.1** dev/benchmark baseline), with Windows and Linux adapters planned for future cross-platform expansion.
 
 ---
 
@@ -43,4 +43,5 @@ LUNA isolates OS-specific code behind a uniform `OSControlAdapter` interface so 
 - [APPLICATION_AND_MEDIA_CONTROL_INTERFACES.md](./APPLICATION_AND_MEDIA_CONTROL_INTERFACES.md) — Concrete adapters built on these APIs.
 - [FEATURE_COMPUTER_CONTROL.md](../02_Feature_Documentation/FEATURE_COMPUTER_CONTROL.md) — Feature specification.
 - [PACKAGING_DISTRIBUTION_AND_UPDATES.md](../17_Deployment_and_Maintenance/PACKAGING_DISTRIBUTION_AND_UPDATES.md) — Code-signing & notarization impact on macOS TCC.
-- [OPEN_QUESTIONS.md](../19_Decisions_and_Planning/OPEN_QUESTIONS.md) — `OQ-02` (OS sequencing).
+- [MASTER_PLAN.md](../MASTER_PLAN.md) — Consolidated macOS-first OS integration strategy.
+- [DECISION_LOG.md](../19_Decisions_and_Planning/DECISION_LOG.md) — `DEC-021` (macOS-first target).

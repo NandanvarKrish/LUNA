@@ -1,0 +1,9 @@
+[project]
+name = "luna-sidecar"
+version = "0.1.0"
+description = "LUNA Phase 1 Python AI/ML Sidecar (stdlib-only foundation)"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/sidecar"]

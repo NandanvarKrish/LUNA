@@ -1,6 +1,6 @@
 # PACKAGING, DISTRIBUTION, AND UPDATES
 
-> **Decision Status:** `PROPOSED` (Packaging & Onboarding Strategy) | `UNDECIDED` (Target OS Distribution & Stack Packaging, `OQ-02`, `OQ-05`, `OQ-06`)
+> **Decision Status:** `CONFIRMED` / `ACCEPTED DIRECTION` (macOS-First Distribution, `DEC-021`) | `PROPOSED` (Packaging & Onboarding Strategy) | `UNDECIDED` (Stack Packaging Details, `OQ-05`, `OQ-06`)
 
 ---
 

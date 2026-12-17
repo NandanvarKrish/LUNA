@@ -1,0 +1,19 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+src-tauri/target/
+sidecar/.venv/
+**/__pycache__/
+*.pyc
+
+# Local Runtime Data & Logs
+*.db
+*.db-wal
+*.db-shm
+*.db.bak-*
+*.jsonl
+*.sock
+
+# OS & Editor
+.DS_Store
+.env

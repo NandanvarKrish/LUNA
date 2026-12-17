@@ -110,4 +110,4 @@ Implements the **Computer Control Engine** backed by OS-specific drivers, intera
 
 ## 24. Decision Status
 - Tiered escalation + explicit verification + non-universal control honesty: `PROPOSED` (Verification principle `CONFIRMED`)
-- Platform prioritization (`OQ-02`) and specific OS bindings: `UNDECIDED`
+- macOS-first OS target: `CONFIRMED` / `ACCEPTED DIRECTION` (`DEC-021`); specific OS bindings: `UNDECIDED`

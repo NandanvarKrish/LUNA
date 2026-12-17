@@ -102,5 +102,6 @@ Implements the **Browser and Internet Engine** subsystem communicating with **LU
 - [DATA_AUTOMATION_AND_WEB_TECH_CANDIDATES.md](../11_Technology_Stack/DATA_AUTOMATION_AND_WEB_TECH_CANDIDATES.md)
 
 ## 24. Decision Status
-- Optional internet without mandatory cloud AI: `CONFIRMED`
+- Optional internet without mandatory cloud AI: `CONFIRMED` (`DEC-004`)
+- Default **`Offline Lock = ON`** at install (user-togglable): `CONFIRMED` (`DEC-024`, `OQ-21` resolved 2026-12-18)
 - Search backend provider & Playwright profile isolation strategy: `UNDECIDED`

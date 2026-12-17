@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LUNA",
+  "version": "0.1.0",
+  "identifier": "com.luna.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "dashboard",
+        "title": "LUNA — Management Dashboard",
+        "width": 1120,
+        "height": 760,
+        "minWidth": 860,
+        "minHeight": 600,
+        "visible": true
+      },
+      {
+        "label": "floating",
+        "title": "LUNA Assistant",
+        "url": "/?surface=floating",
+        "width": 440,
+        "height": 540,
+        "alwaysOnTop": true,
+        "decorations": true,
+        "resizable": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "targets": "all"
+  }
+}

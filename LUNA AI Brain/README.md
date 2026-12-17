@@ -2,7 +2,7 @@
 
 > **Status:** Architecture & Planning Stage (`PROPOSED` / `UNDECIDED` pending owner review; core principles `CONFIRMED`)  
 > **Repository State:** Clean greenfield rebuild (`LICENSE` and root `README.md` only; no LUNA runtime code implemented yet)  
-> **Primary Entry Point:** Start with [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md), [AGENTS.md](./AGENTS.md), and [MASTER_INDEX.md](./MASTER_INDEX.md)
+> **Primary Entry Point:** Start with [MASTER_PLAN.md](./MASTER_PLAN.md), [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md), [AGENTS.md](./AGENTS.md), and [MASTER_INDEX.md](./MASTER_INDEX.md)
 
 ---
 
@@ -46,6 +46,13 @@ The following non-negotiable rules govern every document and future engineering 
 LUNA AI Brain/
 ├── README.md                          # Main entry point (this file)
 ├── MASTER_INDEX.md                    # Complete index linking every Markdown file
+├── MASTER_PLAN.md                     # Consolidated authoritative master plan
+├── OWNER_ARCHITECTURE_REVIEW.md       # Phase 28 Gate review & owner approval checklist
+├── OWNER_DECISION_PACKET.md           # Concise 5-group owner decision packet
+├── FINAL_INITIALIZATION_BLUEPRINT.md  # Implementation-ready greenfield blueprint
+├── INITIALIZATION_SEQUENCE.md         # Deterministic startup, IPC & shutdown order
+├── INITIALIZATION_ACCEPTANCE_CRITERIA.md # Phase 1 unit, integration, security tests
+├── INITIALIZATION_READINESS_CHECKLIST.md # Pre-code go/no-go gate checklist
 ├── PROJECT_CONTEXT.md                 # Standalone project brief & current state
 ├── AGENTS.md                          # Mandatory instructions for AI coding agents
 ├── CHANGELOG.md                       # Documentation & decision history
@@ -88,7 +95,11 @@ Every document in **LUNA AI Brain** explicitly marks claims using standardized l
 
 ## Related Documentation
 
-- [MASTER_INDEX.md](./MASTER_INDEX.md) — Complete directory of all 81 files in LUNA AI Brain.
+- [MASTER_INDEX.md](./MASTER_INDEX.md) — Complete directory of all 93 files in LUNA AI Brain.
+- [MASTER_PLAN.md](./MASTER_PLAN.md) — Single authoritative consolidated master plan (36 sections).
+- [OWNER_ARCHITECTURE_REVIEW.md](./OWNER_ARCHITECTURE_REVIEW.md) — Phase 28 Gate review, recommendations & approval checklist.
+- [OWNER_DECISION_PACKET.md](./OWNER_DECISION_PACKET.md) — Concise 5-group owner decision packet.
+- [FINAL_INITIALIZATION_BLUEPRINT.md](./FINAL_INITIALIZATION_BLUEPRINT.md) — Final greenfield initialization blueprint.
 - [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) — Full standalone project context, hardware inventory, and asset verification.
 - [AGENTS.md](./AGENTS.md) — Rules and workflows for AI coding agents working in this workspace.
 - [KNOWLEDGE_GRAPH_AND_DOCUMENT_MAP.md](./10_System_Architecture/KNOWLEDGE_GRAPH_AND_DOCUMENT_MAP.md) — Visual Mermaid map of how all documentation domains interconnect.

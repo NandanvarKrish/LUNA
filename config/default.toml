@@ -1,0 +1,29 @@
+[app]
+name = "LUNA"
+version = "0.1.0"
+default_surface = "dashboard"
+
+[security]
+offline_lock_default = true
+authorized_workspaces = ["~/Documents", "~/Downloads"]
+t1_single_auto_allow = true
+require_ui_for_t2 = true
+require_strong_confirm_for_t3 = true
+
+[models]
+runtime = "ollama"
+ollama_host = "127.0.0.1:11434"
+exclude_cloud_tags = true
+default_interactive_model = "qwen3:8b"
+default_coding_model = "qwen2.5-coder:7b"
+default_vision_model = "qwen3-vl:4b"
+default_ocr_model = "glm-ocr:latest"
+heavy_solo_model = "qwen3.5:9b"
+default_think = false
+max_concurrent_models = 2
+idle_ttl_seconds = 300
+
+[telemetry]
+poll_interval_seconds = 3
+log_max_bytes = 20971520
+log_keep_files = 5
