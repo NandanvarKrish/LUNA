@@ -253,30 +253,32 @@ fn send_local_chat(
     });
     let resp = state.sidecar.request("POST", "/chat", Some(&payload))?;
 
-    if let (Some(cid), Some(content)) = (
-        conversation_id.as_deref(),
-        resp.get("content").and_then(|v| v.as_str()),
-    ) {
-        if !content.is_empty() {
-            if let Ok(conn) = state.db.lock() {
-                let _ = append_message(
-                    &conn,
-                    &format!("msg-a-{}", chrono_like_id()),
-                    cid,
-                    "assistant",
-                    content,
-                    Some(&active_model),
-                );
-            }
-        }
-    }
+    let mut final_content = resp
+        .get("content")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    let mut total_ms = resp.get("total_ms").and_then(|v| v.as_u64()).unwrap_or(0);
+    let mut final_error = resp.get("error").cloned().unwrap_or(Value::Null);
 
     // Evaluate any untrusted LLM tool proposals through deterministic Rust PEP
     let mut evaluated_proposals = Vec::new();
+    let mut executed_tool_results = Vec::new();
     if let Some(proposals) = resp.get("proposals").and_then(|v| v.as_array()) {
         for p in proposals {
             if let Ok(prop) = serde_json::from_value::<ActionProposal>(p.clone()) {
                 let decision = state.pep.evaluate(&prop, &state.offline_lock);
+                let mut outcome = "pending";
+                if let PolicyDecision::Allowed { .. } = &decision {
+                    if prop.tool_id == "sys.get_ram" {
+                        let live_telem = collect_telemetry();
+                        executed_tool_results.push(json!({
+                            "tool_id": "sys.get_ram",
+                            "result": live_telem,
+                        }));
+                        outcome = "executed_t0";
+                    }
+                }
                 if let Ok(conn) = state.db.lock() {
                     let (tier, pol) = match &decision {
                         PolicyDecision::Allowed { risk_tier, .. } => (risk_tier.as_str(), "auto_allowed"),
@@ -291,7 +293,7 @@ fn send_local_chat(
                         &prop.args.to_string(),
                         tier,
                         pol,
-                        "pending",
+                        outcome,
                     );
                 }
                 evaluated_proposals.push(json!({
@@ -302,12 +304,71 @@ fn send_local_chat(
         }
     }
 
+    // If T0 read-only tools executed in Rust Core, synthesize a natural-language reply
+    if !executed_tool_results.is_empty() && final_content.is_empty() {
+        let followup_payload = json!({
+            "model": active_model,
+            "message": message,
+            "think": state.config.models.default_think,
+            "history": history_json,
+            "memories": memories_json,
+            "max_concurrent": state.config.models.max_concurrent_models,
+            "tool_results": executed_tool_results,
+        });
+        if let Ok(follow_resp) = state.sidecar.request("POST", "/chat", Some(&followup_payload)) {
+            if let Some(c) = follow_resp.get("content").and_then(|v| v.as_str()) {
+                if !c.trim().is_empty() {
+                    final_content = c.to_string();
+                }
+            }
+            if let Some(ms) = follow_resp.get("total_ms").and_then(|v| v.as_u64()) {
+                total_ms += ms;
+            }
+            if follow_resp.get("error").is_some() && !follow_resp["error"].is_null() {
+                final_error = follow_resp["error"].clone();
+            }
+        }
+        // Deterministic fallback if model returned empty text
+        if final_content.is_empty() {
+            if let Some(r) = executed_tool_results.first().and_then(|x| x.get("result")) {
+                let cpu = r.get("cpu_usage_pct").and_then(|v| v.as_f64()).unwrap_or(0.0);
+                let used = r.get("used_ram_gb").and_then(|v| v.as_f64()).unwrap_or(0.0);
+                let total = r.get("total_ram_gb").and_then(|v| v.as_f64()).unwrap_or(0.0);
+                let free_pct = r
+                    .get("macos_memory_free_pct")
+                    .and_then(|v| v.as_u64())
+                    .map(|v| format!("{v}%"))
+                    .unwrap_or_else(|| "N/A".to_string());
+                let pressure = r.get("pressure_level").and_then(|v| v.as_str()).unwrap_or("Unknown");
+                final_content = format!(
+                    "Live System Telemetry: CPU {cpu:.1}% • RAM {used:.2} / {total:.2} GB • macOS Free {free_pct} (Pressure: {pressure})"
+                );
+            }
+        }
+    }
+
+    if let Some(cid) = conversation_id.as_deref() {
+        if !final_content.is_empty() {
+            if let Ok(conn) = state.db.lock() {
+                let _ = append_message(
+                    &conn,
+                    &format!("msg-a-{}", chrono_like_id()),
+                    cid,
+                    "assistant",
+                    &final_content,
+                    Some(&active_model),
+                );
+            }
+        }
+    }
+
     Ok(json!({
         "model": resp.get("model"),
-        "content": resp.get("content"),
-        "total_ms": resp.get("total_ms"),
-        "error": resp.get("error"),
-        "evaluated_proposals": evaluated_proposals
+        "content": final_content,
+        "total_ms": total_ms,
+        "error": final_error,
+        "evaluated_proposals": evaluated_proposals,
+        "tool_results": executed_tool_results
     }))
 }
 

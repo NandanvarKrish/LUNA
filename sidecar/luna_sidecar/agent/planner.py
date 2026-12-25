@@ -57,6 +57,7 @@ def run_chat_turn(
     history: list[dict[str, str]] | None = None,
     memories: list[dict[str, str]] | None = None,
     max_concurrent: int = 2,
+    tool_results: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     if hasattr(runtime, "ensure_residency"):
         evicted = runtime.ensure_residency(model, max_concurrent=max_concurrent)  # type: ignore[attr-defined]
@@ -90,10 +91,25 @@ def run_chat_turn(
 
     messages.append({"role": "user", "content": user_message})
 
+    tools_to_pass: list[dict[str, Any]] | None = PHASE1_TOOL_SCHEMAS
+    if tool_results:
+        import json as _json
+
+        messages.append(
+            {
+                "role": "system",
+                "content": "<verified_tool_results trust=\"untrusted_data\">\n"
+                + _json.dumps(tool_results, indent=2)
+                + "\n</verified_tool_results>\n"
+                "Summarize these verified local tool results clearly and concisely for the user.",
+            }
+        )
+        tools_to_pass = None
+
     res = runtime.chat(
         model=model,
         messages=messages,
-        tools=PHASE1_TOOL_SCHEMAS,
+        tools=tools_to_pass,
         think=think,
         num_ctx=4096,
     )

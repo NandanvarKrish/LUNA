@@ -77,6 +77,7 @@ def make_handler(expected_token: str, runtime: OllamaAdapter):
                 history = body.get("history") if isinstance(body.get("history"), list) else None
                 memories = body.get("memories") if isinstance(body.get("memories"), list) else None
                 max_concurrent = int(body.get("max_concurrent", 2))
+                tool_results = body.get("tool_results") if isinstance(body.get("tool_results"), list) else None
                 if not message:
                     self._send_json(400, {"error": "empty_message"})
                     return
@@ -88,6 +89,7 @@ def make_handler(expected_token: str, runtime: OllamaAdapter):
                     history=history,
                     memories=memories,
                     max_concurrent=max_concurrent,
+                    tool_results=tool_results,
                 )
                 self._send_json(200, result)
                 return
